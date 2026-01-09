@@ -1,0 +1,98 @@
+/* Custom styles for Quill Rich Text Editor */
+
+.custom-quill-editor .ql-container {
+    font-family: inherit;
+    font-size: 0.875rem;
+}
+
+.custom-quill-editor .ql-editor {
+    padding: 1rem;
+    line-height: 1.6;
+}
+
+.custom-quill-editor .ql-editor.ql-blank::before {
+    color: rgb(148 163 184);
+    font-style: normal;
+    left: 1rem;
+}
+
+.custom-quill-editor .ql-toolbar {
+    border: none;
+    border-bottom: 1px solid rgb(226 232 240);
+    background: rgb(248 250 252);
+    border-radius: 0.5rem 0.5rem 0 0;
+    padding: 0.75rem;
+}
+
+.custom-quill-editor .ql-container {
+    border: none;
+    border-radius: 0 0 0.5rem 0.5rem;
+}
+
+.custom-quill-editor .ql-toolbar button {
+    transition: all 0.2s;
+}
+
+.custom-quill-editor .ql-toolbar button:hover {
+    color: rgb(59 130 246);
+}
+
+.custom-quill-editor .ql-toolbar button.ql-active {
+    color: rgb(37 99 235);
+}
+
+.custom-quill-editor .ql-stroke {
+    stroke: currentColor;
+}
+
+.custom-quill-editor .ql-fill {
+    fill: currentColor;
+}
+
+.custom-quill-editor .ql-editor h1 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: rgb(15 23 42);
+}
+
+.custom-quill-editor .ql-editor h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: rgb(30 41 59);
+}
+
+.custom-quill-editor .ql-editor h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: rgb(51 65 85);
+}
+
+.custom-quill-editor .ql-editor ul,
+.custom-quill-editor .ql-editor ol {
+    padding-left: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.custom-quill-editor .ql-editor li {
+    margin-bottom: 0.25rem;
+}
+
+.custom-quill-editor .ql-editor a {
+    color: rgb(37 99 235);
+    text-decoration: underline;
+}
+
+.custom-quill-editor .ql-editor a:hover {
+    color: rgb(29 78 216);
+}
+
+.custom-quill-editor .ql-editor strong {
+    font-weight: 600;
+}
+
+.custom-quill-editor .ql-editor p {
+    margin-bottom: 0.5rem;
+}

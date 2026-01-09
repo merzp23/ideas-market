@@ -1,0 +1,65 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: ideas-market-app
+    restart: "no"
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+      - ./docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
+    networks:
+      - ideas-market-network
+    depends_on:
+      - db
+
+  nginx:
+    image: nginx:alpine
+    container_name: ideas-market-nginx
+    restart: "no"
+    ports:
+      - "8000:80"
+    volumes:
+      - ./:/var/www
+      - ./docker/nginx:/etc/nginx/conf.d
+    networks:
+      - ideas-market-network
+    depends_on:
+      - app
+
+  db:
+    image: mysql:8.0
+    container_name: ideas-market-db
+    restart: "no"
+    environment:
+      MYSQL_DATABASE: ideas_market
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_PASSWORD: password
+      MYSQL_USER: laravel
+    volumes:
+      - dbdata:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    networks:
+      - ideas-market-network
+
+  node:
+    image: node:20-alpine
+    container_name: ideas-market-node
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+    command: sh -c "npm install && npm run dev"
+    ports:
+      - "5173:5173"
+    networks:
+      - ideas-market-network
+
+networks:
+  ideas-market-network:
+    driver: bridge
+
+volumes:
+  dbdata:
+    driver: local
